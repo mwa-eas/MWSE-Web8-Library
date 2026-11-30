@@ -826,8 +826,12 @@ Använd. Den är 250 × 350 px och visas på regulatorpanelens plats.
      annars nedåt, och aldrig utanför regulatorns min- och maxgräns (`LimLow`, `LimHigh`).
    - **Tid min**: längsta tid efter steget, 3–30 minuter, förval 30. Panelen sparar 180
      mätpunkter över tiden, en var tionde sekund vid 30 minuter, och grafen visar hela tiden.
-     Välj en tid som räcker för att mätvärdet ska hinna stabilisera sig med marginal: med en för
-     kort tid kan ett långsamt svar bedömas som stabilt för tidigt, och förslaget blir sämre.
+     Testen pågår tills mätvärdet har stabiliserat sig, ungefär processens dödtid plus fem
+     tidskonstanter efter steget: drygt 5 minuter för en process med 20 s dödtid och 60 s
+     tidskonstant, 26 minuter för 60 s och 300 s. Välj en tidsgräns med marginal över det,
+     men inte mycket längre: panelen sparar alltid 180 punkter, så en lång gräns ger färre
+     punkter under svaret och ett osäkrare förslag. Räcker gränsen inte, avslutas testen utan
+     förslag med "Inte stabilt inom tidsgränsen".
    - **Gräns ±**: hur långt mätvärdet får gå från startvärdet, i mätvärdets enhet, förval 5.
      Går det längre avbryts testen och regulatorn återställs.
 
@@ -1248,8 +1252,8 @@ exempel `R_Ut` i `A.MWSE.VS01.P01.R_Ut`.
 | Ventilpanel | `MWSE\Panel\Ventil` | Utgång, analog | `MV_Ut`, `Min`, `Max`, `Man`, `ManV` | 1.0.2 |
 | Spjällpanel | `MWSE\Panel\Spjäll` | Spjällstyrning | `LA_Ut`, `Man`, `ManV` | 1.0.2 |
 | Trepunktsventilpanel | `MWSE\Panel\Ventil` | Beräknat ärvärde, öka/minska | `BeräknVärde`, `IncUt`, `DecUt`, `KalUt` | 1.0.1 |
-| Regulatorpanel, med testpanelen Regleroptimering | `MWSE\Panel\Regulator` | Regulator PI (`MWSE_heaPI3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `LimLow`, `LimHigh` | 1.2.0 |
-| PID-regulatorpanel, med testpanelen Regleroptimering | `MWSE\Panel\Regulator` | Regulator PID (`MWSE_heaPID3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `DerTime`, `LimLow`, `LimHigh` | 1.2.0 |
+| Regulatorpanel, med testpanelen Regleroptimering | `MWSE\Panel\Regulator` | Regulator PI (`MWSE_heaPI3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `LimLow`, `LimHigh` | 1.2.1 |
+| PID-regulatorpanel, med testpanelen Regleroptimering | `MWSE\Panel\Regulator` | Regulator PID (`MWSE_heaPID3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `DerTime`, `LimLow`, `LimHigh` | 1.2.1 |
 | P-regulatorpanel | `MWSE\Panel\Regulator` | Regulator P (`MWSE_heaPP2`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac`, `PtIni` | 1.0.2 |
 | Handpanel digital | `MWSE\Panel\Hand` | Auto/Hand, digital (`MWSE_AHdi`, `MWSE_AHdigS`, `MWSE_AHdigS2`) | `Man`, `ManV` | 1.0.2 |
 | Handpanel analog | `MWSE\Panel\Hand` | Auto/Hand, analog (`MWSE_AHan`, `MWSE_AHanaS`, `MWSE_AHanaS2`) | `Man`, `ManV` | 1.0.2 |

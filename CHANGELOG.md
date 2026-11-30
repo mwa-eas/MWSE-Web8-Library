@@ -7,6 +7,17 @@ en egen version, som visas i Web8:s mallbibliotek.
 Paketets version följer Semantic Versioning (semver.org). Före lanseringen som 1.0.0 höjs
 mellansiffran när mallar läggs till eller ändras och sista siffran när bara fel rättas.
 
+## 0.11.1 (tidig åtkomst, 2026-11-30)
+
+Rättning i Regleroptimering: testen avslutades för tidigt, vid ungefär 95 % av mätvärdets
+ändring, så förslaget blev för lågt (P-faktorn omkring 18 % för låg i en körning mot en
+simulerad process på en PCD).
+
+| Mall | Mallversion | Rättning |
+|---|---|---|
+| Regulatorpanel | 1.2.1 | Testen väntar nu tills mätvärdet har stabiliserat sig enligt svaret självt: minst ungefär dödtiden plus fem tidskonstanter efter steget, uppskattade under testen. En test tar därför längre tid än förut. Integratörsguiden säger hur lång tidsgräns som behövs (avsnitt 6.10). Byt ut mallen och placera om den (avsnitt 3.3). |
+| PID-regulatorpanel | 1.2.1 | Som Regulatorpanel. |
+
 ## 0.11.0 (tidig åtkomst, 2026-11-18)
 
 Regleroptimering är nu inbyggd i Regulatorpanel och PID-regulatorpanel i stället för att vara en
