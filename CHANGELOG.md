@@ -7,6 +7,17 @@ en egen version, som visas i Web8:s mallbibliotek.
 Paketets version följer Semantic Versioning (semver.org). Före lanseringen som 1.0.0 höjs
 mellansiffran när mallar läggs till eller ändras och sista siffran när bara fel rättas.
 
+## 0.12.0 (tidig åtkomst, 2026-11-30)
+
+Regulatorpanelerna finns nu också utan regleroptimering, för anläggningar som inte ska ha testen.
+Att dölja knappen Optimera lämnar testpanelen kvar i sidan; de nya panelerna har den inte alls
+och kostar därför mindre i webbläsaren (integratörsguiden, avsnitt 6.10).
+
+| Mall | Mallversion | Ändring |
+|---|---|---|
+| Regulatorpanel utan optimering | 1.0.0 | Ny. Som Regulatorpanel 1.2.1, utan knappen Optimera och testpanelen. |
+| PID-regulatorpanel utan optimering | 1.0.0 | Ny. Som PID-regulatorpanel 1.2.1, utan knappen Optimera och testpanelen. |
+
 ## 0.11.1 (tidig åtkomst, 2026-11-30)
 
 Rättning i Regleroptimering: testen avslutades för tidigt, vid ungefär 95 % av mätvärdets

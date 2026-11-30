@@ -17,7 +17,7 @@ Prova varje vy mot anläggningens PCD innan den tas i drift.
 
 ## 1. Vad biblioteket innehåller
 
-Biblioteket har 94 mallar:
+Biblioteket har 96 mallar:
 
 - **18 symboler med signaler:** pump, fläkt, motor, kompressor, spjäll, brandspjäll, tre ventiler
   (tvåväg, treväg, trepunkt), fyra givare, roterande värmeväxlare, Panelknapp, Indikator,
@@ -27,9 +27,10 @@ Biblioteket har 94 mallar:
   bredvid, för 2, 3 eller 15 minuter. Ingen trendlogg.
 - **14 statiska symboler:** batterier, filter, radiator, tankar, kretsar, två värmeväxlare för
   ventilation och en plattvärmeväxlare för vatten. Bara en bild och en namnetikett, utan signaler.
-- **11 faceplates** (manöverpaneler) för motor, givare, ventil, spjäll, trepunktsventil,
+- **13 faceplates** (manöverpaneler) för motor, givare, ventil, spjäll, trepunktsventil,
   regulator PI, PID och P och handstyrning. Panelerna för regulator PI och PID har en
-  testpanel inbyggd, Regleroptimering, som föreslår P-faktor och I-tid.
+  testpanel inbyggd, Regleroptimering, som föreslår P-faktor och I-tid. De finns också utan
+  testpanelen, för anläggningar som inte ska ha den.
 - **41 inställnings- och statusblock** för larmgränser, fördröjningar, skalning, regulatorer,
   tidkanaler, medelvärde, verkningsgrad och handstatus, bland dem 16 kurvblock som visar börvärdeskurvans punkter i en tabell
   och kurvan ritad bredvid. De är alltid synliga.
@@ -556,6 +557,8 @@ Placering och koppling som för Motorpanel ([6.2](#62-motorpanel)). Alla har tag
 | Trepunktsventilpanel | `MWSE\Panel\Ventil` | Trepunktsventil | Beräknat ärvärde som värde och stapel 0–100 % (`BeräknVärde`), Manöver: Ökar, Minskar, Kalibrerar eller Stilla (`IncUt`, `DecUt`, `KalUt`) | inget | 250 × 350 |
 | Regulatorpanel | `MWSE\Panel\Regulator` | Panelknapp | Mätvärde (`ActVal`), Börvärde (`SetPt`), Utsignal (`YOut`), Läge Hand/Auto (`Mode`), Handvärde (`ManVal`), P-faktor (`PFac00`), I-tid (`IntTime`); knappen Optimera under panelen, som öppnar testpanelen Regleroptimering ([6.10](#610-regleroptimering)) | `Mode`, `ManVal`, `PFac00`, `IntTime` | 250 × 350 |
 | PID-regulatorpanel | `MWSE\Panel\Regulator` | Panelknapp | Som Regulatorpanel, och D-tid (`DerTime`); knappen Optimera | `Mode`, `ManVal`, `PFac00`, `IntTime`, `DerTime` | 250 × 350 |
+| Regulatorpanel utan optimering | `MWSE\Panel\Regulator` | Panelknapp | Som Regulatorpanel, utan knappen Optimera och testpanelen | `Mode`, `ManVal`, `PFac00`, `IntTime` | 250 × 350 |
+| PID-regulatorpanel utan optimering | `MWSE\Panel\Regulator` | Panelknapp | Som PID-regulatorpanel, utan knappen Optimera och testpanelen | `Mode`, `ManVal`, `PFac00`, `IntTime`, `DerTime` | 250 × 350 |
 | P-regulatorpanel | `MWSE\Panel\Regulator` | Panelknapp | Mätvärde, Börvärde och Utsignal som Regulatorpanel, Läge, Handvärde, P-faktor (`PFac`), Arbetspunkt (`PtIni`) | `Mode`, `ManVal`, `PFac`, `PtIni` | 250 × 350 |
 | Handpanel digital | `MWSE\Panel\Hand` | Tryckknapp, Panelknapp | Läge Hand/Auto (`Man`), Utsignal Till/Från (`ManV`) | `Man`, `ManV` | 250 × 350 |
 | Handpanel analog | `MWSE\Panel\Hand` | Panelknapp | Läge Hand/Auto (`Man`), Utsignal som inmatningsruta (`ManV`) | `Man`, `ManV` | 250 × 350 |
@@ -566,7 +569,8 @@ Binda och använda:
 - **En regulatorpanel per regulator-FBox:** Regulatorpanel för Regulator PI (`MWSE_heaPI3`),
   PID-regulatorpanel för Regulator PID (`MWSE_heaPID3`) och P-regulatorpanel för Regulator P
   (`MWSE_heaPP2`). Välj den som hör till FBoxen; på en annan regulator saknas symbolerna för
-  inställningarna. Koppla panelen och en Panelknapp till regulatorns grupp, till exempel
+  inställningarna. För regulator PI och PID finns också en panel utan optimering
+  ([6.10](#610-regleroptimering)). Koppla panelen och en Panelknapp till regulatorns grupp, till exempel
   `A.MWSE.VS01.Reg.`.
 - **Börvärdet går inte att ändra i panelen.** `SetPt` är FBoxens ingång W, så panelen visar det
   bara. Ändra det där det kommer ifrån, till exempel i börvärdeskurvan
@@ -921,15 +925,14 @@ Grupperna sätts vid inloggningen ([7.5](#75-inloggning)).
 
 **Anläggning utan regleroptimering**
 
-Ska testen inte finnas på en anläggning, dölj knappen Optimera i varje placerad Regulatorpanel
-och PID-regulatorpanel:
+Ska testen inte finnas på en anläggning, placera **Regulatorpanel utan optimering** och
+**PID-regulatorpanel utan optimering** i stället för Regulatorpanel och PID-regulatorpanel. De
+är samma paneler utan knappen Optimera och utan testpanelen, så sidan blir mindre och kostar
+mindre i webbläsaren. Byter du på en befintlig anläggning, ta bort de placerade panelerna och
+placera de nya ([3.3](#33-uppdatera-till-en-ny-version)).
 
-1. Markera knappens tre delar i den placerade panelen: ramen `Optimera`, texten `OptimeraNamn`
-   och klickytan `OptimeraKnapp`.
-2. I fliken **Access** under **Properties**, välj under **Access limited to** en användargrupp
-   som ingen användare är med i, och kryssa i **Hide if not accessible**.
-
-Knappen syns då inte, och testpanelen kan inte öppnas.
+Att bara dölja knappen Optimera (Access, som ovan) tar bort testen för användaren, men
+testpanelen finns då kvar i sidan och kostar lika mycket.
 
 ## 7. Sidmallar
 
@@ -1254,6 +1257,8 @@ exempel `R_Ut` i `A.MWSE.VS01.P01.R_Ut`.
 | Trepunktsventilpanel | `MWSE\Panel\Ventil` | Beräknat ärvärde, öka/minska | `BeräknVärde`, `IncUt`, `DecUt`, `KalUt` | 1.0.1 |
 | Regulatorpanel, med testpanelen Regleroptimering | `MWSE\Panel\Regulator` | Regulator PI (`MWSE_heaPI3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `LimLow`, `LimHigh` | 1.2.1 |
 | PID-regulatorpanel, med testpanelen Regleroptimering | `MWSE\Panel\Regulator` | Regulator PID (`MWSE_heaPID3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `DerTime`, `LimLow`, `LimHigh` | 1.2.1 |
+| Regulatorpanel utan optimering | `MWSE\Panel\Regulator` | Regulator PI (`MWSE_heaPI3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime` | 1.0.0 |
+| PID-regulatorpanel utan optimering | `MWSE\Panel\Regulator` | Regulator PID (`MWSE_heaPID3`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac00`, `IntTime`, `DerTime` | 1.0.0 |
 | P-regulatorpanel | `MWSE\Panel\Regulator` | Regulator P (`MWSE_heaPP2`) | `Mode`, `ManVal`, `ActVal`, `SetPt`, `YOut`, `PFac`, `PtIni` | 1.0.2 |
 | Handpanel digital | `MWSE\Panel\Hand` | Auto/Hand, digital (`MWSE_AHdi`, `MWSE_AHdigS`, `MWSE_AHdigS2`) | `Man`, `ManV` | 1.0.2 |
 | Handpanel analog | `MWSE\Panel\Hand` | Auto/Hand, analog (`MWSE_AHan`, `MWSE_AHanaS`, `MWSE_AHanaS2`) | `Man`, `ManV` | 1.0.2 |
